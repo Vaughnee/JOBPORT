@@ -69,6 +69,8 @@ body {
 .hobbies-container-boxes,
 .about-socials-container a,
 .social-icons a,
+.sound-button,
+.light-dark-toggle,
 .biodata-folder,
 .education-folder,
 .location-folder,
@@ -83,6 +85,8 @@ body {
 .hobbies-container-boxes:hover,
 .about-socials-container a:hover,
 .social-icons a:hover,
+.sound-button:hover,
+.light-dark-toggle:hover,
 .biodata-folder:hover,
 .education-folder:hover,
 .location-folder:hover,
@@ -97,6 +101,8 @@ body {
 .hobbies-container-boxes:active,
 .about-socials-container a:active,
 .social-icons a:active,
+.sound-button:active,
+.light-dark-toggle:active,
 .biodata-folder:active,
 .education-folder:active,
 .location-folder:active,
@@ -132,23 +138,17 @@ body {
 
 /* Links and icon buttons: just hop up a little */
 .logo,
-nav a,
-.sound-button,
-.light-dark-toggle {
+nav a {
     transition: all 0.12s steps(3);
 }
 
 .logo:hover,
-nav a:hover,
-.sound-button:hover,
-.light-dark-toggle:hover {
+nav a:hover {
     transform: translateY(-2px);
 }
 
 .logo:active,
-nav a:active,
-.sound-button:active,
-.light-dark-toggle:active {
+nav a:active {
     transform: translateY(2px);
 }
 
@@ -190,11 +190,7 @@ nav a {
 .switches-container {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 10px;
-    background-color: var(--panel-dark);
-    border-radius: 20px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    gap: 10px;
 }
 
 nav a:hover {
@@ -206,22 +202,26 @@ section {
     padding: 8rem 9% 5rem; /* increased top padding */
 }
 
-.sound-button {
+.sound-button,
+.light-dark-toggle {
     text-decoration: none;
-    background: none;
     display: flex;
+    justify-content: center;
     align-items: center;
-    border: none;
+    width: 36px;
+    height: 36px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    box-shadow: 3px 3px 0 var(--shadow);
     cursor: pointer;
 }
 
-.light-dark-toggle {
-    text-decoration: none;
-    background: none;
-    display: flex;
-    align-items: center;
-    border: none;
-    cursor: pointer;
+.sound-button:hover {
+    background-color: var(--peach);
+}
+
+.light-dark-toggle:hover {
+    background-color: var(--mint);
 }
 
 .toggle-icon {
@@ -529,29 +529,34 @@ main img {
 
 .about-socials-container {
     display: flex;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
-    border: 1px solid var(--line);
+    gap: 10px;
 }
 
 .about-socials-container a {
+    flex: 1;
     color: var(--ink);
-    display: inline-flex;
+    display: flex;
     justify-content: center;
     align-items: center;
-    width: 3.6rem;   /* slightly smaller */
-    height: 3.6rem;
-    background-color: transparent;
-    border: 0.15rem solid var(--shadow);
+    height: 60px;
     font-size: 1.8rem;
-    border-radius: 50%;
-    margin: 1rem;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
     box-shadow: 3px 3px 0 var(--shadow);
 }
 
-.about-socials-container a:hover {
-    background-color: var(--panel);
-    border-color: var(--line);
+.about-socials-container a:nth-child(3n+1):hover {
+    background-color: var(--peach);
+}
+
+.about-socials-container a:nth-child(3n+2):hover {
+    background-color: var(--mint);
+}
+
+.about-socials-container a:nth-child(3n+3):hover {
+    background-color: var(--pink);
 }
 
 

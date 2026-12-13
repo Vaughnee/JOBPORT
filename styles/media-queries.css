@@ -86,7 +86,13 @@
         gap: 30px;
     }
 
+    /* Photo container goes on top, above the "Aspiring Game Developer" container */
     .about-right-container {
+        order: -1;
+        margin-top: 35px;
+    }
+
+    .about-left-container {
         margin-top: 0;
     }
 
@@ -178,10 +184,6 @@
 
     nav a {
         font-size: 13px;
-    }
-
-    .switches-container {
-        padding: 4px 8px;
     }
 
     section {
