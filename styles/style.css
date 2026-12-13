@@ -18,6 +18,11 @@ body {
     --pink: #bcbcbc;
     --gold: #000000;          /* accent for link hovers */
     --danger: #3a3a3a;
+
+    /* Background colors (see BACKGROUND below) */
+    --glow-1: #ffffff;                 /* soft white light, top left */
+    --glow-2: #cfcfcf;                 /* soft gray shade, bottom right */
+    --dot: rgba(0, 0, 0, 0.18);        /* dot grid */
 }
 
 /* Dark theme: midnight with champagne gold */
@@ -35,6 +40,11 @@ body.dark-theme {
     --pink: #4a3a48;          /* muted mauve */
     --gold: #d4b483;          /* champagne gold */
     --danger: #e5989b;
+
+    /* Background colors (see BACKGROUND below) */
+    --glow-1: #2c3448;                 /* soft midnight light, top left */
+    --glow-2: rgba(212, 180, 131, 0.16); /* champagne glow, bottom right */
+    --dot: rgba(212, 180, 131, 0.22);  /* champagne dot grid */
 }
 
 * {
@@ -59,8 +69,21 @@ body {
     overflow-x: hidden;
     overflow-y: auto;
     color: var(--ink);
-    background-color: var(--bg);
     transition: background-color 0.4s ease, color 0.4s ease; 
+
+    /*-----BACKGROUND-----*/
+    /* Three soft layers on top of the base color (--bg), same recipe for light and dark: */
+    /* 1. a soft light in the top left corner */
+    /* 2. a soft shade/glow in the bottom right corner */
+    /* 3. a faint pixel dot grid that matches the pixel font */
+    /* Only the colors change between themes (--glow-1, --glow-2, --dot), so both modes feel the same */
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at 15% 10%, var(--glow-1) 0, transparent 60%),
+        radial-gradient(circle at 85% 90%, var(--glow-2) 0, transparent 60%),
+        radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+    background-size: auto, auto, 24px 24px;
+    background-attachment: fixed; /* background stays still while scrolling */
 }
 
 
@@ -669,7 +692,7 @@ main img {
     align-items: center;
     flex-wrap: wrap;
     padding: 15px;
-    background-color: var(--bg);
+    background-color: transparent; /* lets the page background show through */
 }
 
 .portfolio-container button {
@@ -740,7 +763,7 @@ main img {
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: var(--bg);
+    background-color: transparent; /* lets the page background show through */
     padding: 40px;
     margin-top: 40px;
 }
